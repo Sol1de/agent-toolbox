@@ -44,7 +44,7 @@ The third-party skills are imported; the custom ones (pr-followup, fix-ci, addre
 
 ## Importing a skill
 
-1. Copy its folder into `skills/<name>/`, with its `LICENSE`.
+1. Copy its folder into `skills/<name>/`.
 2. Add a line to `skills/upstream.tsv` (tab-separated fields):
    `name  repository-url  path-in-repository  commit`
 3. `make check`
