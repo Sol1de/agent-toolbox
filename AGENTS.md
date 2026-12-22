@@ -48,4 +48,4 @@ The three install steps each have one source:
 ## Constraints on code
 
 - Scripts are TypeScript run directly by Node 24: no compile step and no dependencies. Use only erasable syntax (no `enum` or `namespace`) and `.ts` extensions in imports.
-- Windows runs `install.sh` under Git Bash, not WSL. `.gitattributes` keeps `.sh` and `.ts` in LF.
+- Windows runs `install.sh` under Git Bash, not WSL. `.gitattributes` keeps text files in LF (`.cmd` in CRLF).

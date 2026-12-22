@@ -30,14 +30,14 @@ A skill that already exists under the same name is not overwritten: delete the o
 
 ## Flow
 
-Planned, filled in as skills are written and imported.
+The third-party skills are imported; the custom ones (pr-followup, fix-ci, address-review, lib-docs, release-notes, commit-split, resolve-conflicts, sync-docs, map-codebase) are not written yet.
 
 | Stage | Skills |
 |---|---|
 | Scoping | grill-me, grill-with-docs, grilling, to-spec, to-tickets, to-questionnaire, wayfinder, research, prototype, triage |
 | Design of the code | codebase-design, domain-modeling, improve-codebase-architecture, map-codebase |
 | Coding | implement, implement-spec, tdd, diagnosing-bugs, lib-docs, ponytail, modern-web-guidance |
-| Quality | code-review (to rename), ponytail-audit, security-audit |
+| Quality | code-review, ponytail-audit, security-audit |
 | Delivery | commit-split, resolve-conflicts, pr, pr-followup, fix-ci, address-review, release-notes, sync-docs |
 | Visual design | impeccable, logo-design, visual-explainer |
 | Meta | handoff, retro, teach, wait-what, writing-for-agents, wizard, ask-matt, setup-matt-pocock-skills, unslop, caveman |
