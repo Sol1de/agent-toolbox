@@ -11,9 +11,10 @@ This file provides guidance to AI coding agents working in this repository.
 ## Commands
 
 ```sh
-./install.sh [tools] [skills] [mcp]      # no argument: all three
-node scripts/check.ts                    # the only check: skills, mcp.json, upstream.tsv
-node scripts/upstream-diff.ts [skill...] # upstream changes since import, read-only
+make                           # list the commands
+make install                   # or one step: make tools | skills | mcp
+make check                     # the only check: skills, mcp.json, upstream.tsv
+make upstream-diff SKILL=name  # upstream changes since import, read-only (no SKILL: all)
 ```
 
 There is no build step, test suite or linter.

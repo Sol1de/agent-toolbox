@@ -14,6 +14,8 @@ The installer currently wires up Claude Code and Codex. Skills are also linked i
 On Windows, run it in **Git Bash** (not WSL, which would install everything inside Linux).
 Claude Code and Codex must be installed for the `mcp` step.
 
+`make` is a shortcut for daily use (`make` alone lists the commands). On a fresh machine, use `./install.sh`: `make` may be missing, notably in Git Bash.
+
 A skill that already exists under the same name is not overwritten: delete the old copy, then run again.
 
 ## Layout
@@ -45,6 +47,6 @@ Planned, filled in as skills are written and imported.
 1. Copy its folder into `skills/<name>/`, with its `LICENSE`.
 2. Add a line to `skills/upstream.tsv` (tab-separated fields):
    `name  repository-url  path-in-repository  commit`
-3. `node scripts/check.ts`
+3. `make check`
 
-`node scripts/upstream-diff.ts [name]` shows what changed upstream since the import.
+`make upstream-diff SKILL=name` shows what changed upstream since the import.
