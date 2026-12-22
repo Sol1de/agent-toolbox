@@ -1,7 +1,7 @@
-# Chargé par install.sh.
+# Sourced by install.sh.
 if ! xcode-select -p >/dev/null 2>&1; then
   xcode-select --install
-  echo "Termine l'installation des outils Xcode, puis relance install.sh." >&2
+  echo "Finish installing the Xcode tools, then run install.sh again." >&2
   exit 1
 fi
 

@@ -12,7 +12,7 @@ export function readUpstream(): Upstream[] {
     .map((line) => {
       const [skill, repo, sub, commit, ...rest] = line.split('\t');
       if (!commit || rest.length || !/^[0-9a-f]{7,40}$/.test(commit)) {
-        throw new Error(`upstream.tsv, ligne invalide : ${line}`);
+        throw new Error(`upstream.tsv, invalid line: ${line}`);
       }
       return { skill, repo, path: sub, commit };
     });

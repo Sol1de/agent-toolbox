@@ -1,5 +1,5 @@
-# Outils CLI, installés pour toute la machine par install.sh.
-# Relancer ./install.sh tools après modification.
+# CLI tools, installed machine-wide by install.sh.
+# Run ./install.sh tools again after editing.
 [tools]
 node = "24"
 rust = "latest"

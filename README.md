@@ -1,48 +1,48 @@
 # agent-toolbox
 
-Mes skills, outils CLI et serveurs MCP pour Claude Code et Codex, sur Linux, macOS et Windows.
+My skills, CLI tools and MCP servers for Claude Code and Codex, on Linux, macOS and Windows.
 
 ## Installation
 
 ```sh
-./install.sh               # tout
-./install.sh skills        # ou seulement : tools, skills, mcp
+./install.sh               # everything
+./install.sh skills        # or only: tools, skills, mcp
 ```
 
-Sous Windows, lancer dans **Git Bash** (pas WSL, qui installerait tout dans Linux).
-Claude Code et Codex doivent être installés pour l'étape `mcp`.
+On Windows, run it in **Git Bash** (not WSL, which would install everything inside Linux).
+Claude Code and Codex must be installed for the `mcp` step.
 
-Un skill déjà présent sous le même nom n'est pas écrasé : supprimer l'ancienne copie puis relancer.
+A skill that already exists under the same name is not overwritten: delete the old copy, then run again.
 
-## Arborescence
+## Layout
 
-| Chemin | Contenu |
+| Path | Content |
 |---|---|
-| `skills/<nom>/SKILL.md` | un skill par dossier, à plat (créés ou importés) |
-| `skills/upstream.tsv` | origine des skills importés |
-| `tools.toml` | outils CLI (mise) |
-| `mcp.json` | serveurs MCP, sans tokens |
-| `scripts/` | installation, vérification, suivi des sources |
+| `skills/<name>/SKILL.md` | one skill per folder, flat (written or imported) |
+| `skills/upstream.tsv` | origin of the imported skills |
+| `tools.toml` | CLI tools (mise) |
+| `mcp.json` | MCP servers, without tokens |
+| `scripts/` | installation, checks, upstream tracking |
 
 ## Flow
 
-Prévu, à cocher au fil des créations et imports.
+Planned, filled in as skills are written and imported.
 
-| Étape | Skills |
+| Stage | Skills |
 |---|---|
-| Cadrage | grill-me, grill-with-docs, grilling, to-spec, to-tickets, to-questionnaire, wayfinder, research, prototype, triage |
-| Conception | codebase-design, domain-modeling, improve-codebase-architecture, map-codebase |
-| Code | implement, implement-spec, tdd, diagnosing-bugs, lib-docs, ponytail, modern-web-guidance |
-| Qualité | code-review (à renommer), ponytail-audit, security-audit |
-| Livraison | commit-split, resolve-conflicts, pr, pr-followup, fix-ci, address-review, release-notes, sync-docs |
-| Design | impeccable, logo-design, visual-explainer |
-| Méta | handoff, retro, teach, wait-what, writing-for-agents, wizard, ask-matt, setup-matt-pocock-skills, unslop, caveman |
+| Scoping | grill-me, grill-with-docs, grilling, to-spec, to-tickets, to-questionnaire, wayfinder, research, prototype, triage |
+| Design of the code | codebase-design, domain-modeling, improve-codebase-architecture, map-codebase |
+| Coding | implement, implement-spec, tdd, diagnosing-bugs, lib-docs, ponytail, modern-web-guidance |
+| Quality | code-review (to rename), ponytail-audit, security-audit |
+| Delivery | commit-split, resolve-conflicts, pr, pr-followup, fix-ci, address-review, release-notes, sync-docs |
+| Visual design | impeccable, logo-design, visual-explainer |
+| Meta | handoff, retro, teach, wait-what, writing-for-agents, wizard, ask-matt, setup-matt-pocock-skills, unslop, caveman |
 
-## Importer un skill
+## Importing a skill
 
-1. Copier son dossier dans `skills/<nom>/`, avec sa `LICENSE`.
-2. Ajouter une ligne dans `skills/upstream.tsv` (champs séparés par des tabulations) :
-   `nom  url-du-dépôt  chemin-dans-le-dépôt  commit`
+1. Copy its folder into `skills/<name>/`, with its `LICENSE`.
+2. Add a line to `skills/upstream.tsv` (tab-separated fields):
+   `name  repository-url  path-in-repository  commit`
 3. `node scripts/check.ts`
 
-`node scripts/upstream-diff.ts [nom]` montre ce qui a changé à la source depuis l'import.
+`node scripts/upstream-diff.ts [name]` shows what changed upstream since the import.
