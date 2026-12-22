@@ -1,6 +1,8 @@
 # agent-toolbox
 
-My skills, CLI tools and MCP servers for Claude Code and Codex, on Linux, macOS and Windows.
+My skills, CLI tools and MCP servers for any coding agent, on Linux, macOS and Windows.
+
+The installer currently wires up Claude Code and Codex. Skills are also linked in `~/.agents/skills`, a location shared by other agents.
 
 ## Installation
 
