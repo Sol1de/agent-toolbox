@@ -1,0 +1,5 @@
+interface:
+  display_name: "Release Notes"
+  short_description: "Changelog, release notes or progress update"
+policy:
+  allow_implicit_invocation: false

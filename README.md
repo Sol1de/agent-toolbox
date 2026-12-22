@@ -30,7 +30,7 @@ A skill that already exists under the same name is not overwritten: delete the o
 
 ## Flow
 
-The third-party skills are imported; the custom ones (pr-followup, fix-ci, address-review, lib-docs, release-notes, commit-split, resolve-conflicts, sync-docs, map-codebase) are not written yet.
+The third-party skills are imported; the custom ones are pr-followup, fix-ci, address-review, lib-docs, release-notes, commit-split, resolve-conflicts, sync-docs and map-codebase. `pr-followup` runs fix-ci, address-review and resolve-conflicts, and pushes and replies on the PR without asking.
 
 | Stage | Skills |
 |---|---|
