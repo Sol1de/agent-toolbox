@@ -1,0 +1,16 @@
+# Outils CLI, installés pour toute la machine par install.sh.
+# Relancer ./install.sh tools après modification.
+[tools]
+node = "24"
+rust = "latest"
+uv = "latest"
+gh = "latest"
+semgrep = "latest"
+betterleaks = "latest"
+osv-scanner = "latest"
+git-cliff = "latest"
+ast-grep = "latest"
+lychee = "latest"
+codegraph = "latest"
+"cargo:mergiraf" = "latest"
+"cargo:git-absorb" = "latest"
