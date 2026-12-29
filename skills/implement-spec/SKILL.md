@@ -36,7 +36,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, use the `code-review` and `ponytail-review` skills on the integration branch. Fix all issues raised by both reviews in a single fresh **implementer subagent**.
+7. Once all tickets are complete, use the `code-review` and `ponytail-review` skills on the integration branch. Fix all issues raised by both reviews in a single fresh **implementer subagent**. Where the two contradict each other, `code-review` wins: tell the subagent so.
 
 8. Have a subagent use the `sync-docs` skill on the integration branch and commit the result.
 

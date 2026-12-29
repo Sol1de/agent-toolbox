@@ -12,6 +12,6 @@ Use the `tdd` skill where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, review the uncommitted changes with two skills: `code-review` (the fixed point is `HEAD`, and the spec is the one you worked from), then `ponytail-review`. Fix what they raise, then run the full test suite again.
+Once done, review the uncommitted changes with two skills: `code-review` (the fixed point is `HEAD`, and the spec is the one you worked from), then `ponytail-review`. Fix what they raise; where the two contradict each other, `code-review` wins. Then run the full test suite again.
 
 Then use the `sync-docs` skill. Leave everything uncommitted.
