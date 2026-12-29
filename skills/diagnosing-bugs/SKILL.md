@@ -91,8 +91,8 @@ Generate **3–5 ranked hypotheses** before testing any of them. Single-hypothes
 
 Two skills feed the list:
 
-- To follow the calls that lead to the symptom, call the Skill tool with "map-codebase".
-- If a library is a suspect, call the Skill tool with "lib-docs" to check how the installed version behaves.
+- To follow the calls that lead to the symptom, use the `map-codebase` skill.
+- If a library is a suspect, use the `lib-docs` skill to check how the installed version behaves.
 
 Each hypothesis must be **falsifiable**: state the prediction it makes.
 

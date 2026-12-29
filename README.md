@@ -39,7 +39,7 @@ The third-party skills are imported; the custom ones are pr-followup, fix-ci, ad
 | Coding | implement, implement-spec, tdd, diagnosing-bugs, lib-docs, ponytail, modern-web-guidance |
 | Quality | code-review, ponytail-audit, ponytail-review, thermo-nuclear-code-quality-review, security-check |
 | Delivery | commit-split, resolve-conflicts, pr, pr-followup, fix-ci, address-review, release-notes, sync-docs |
-| Visual design | impeccable, logo-design, visual-explainer |
+| Visual design | impeccable, visual-explainer |
 | Meta | handoff, retro, teach, wait-what, writing-for-agents, wizard, which-skill, setup-matt-pocock-skills, unslop, caveman |
 
 ## Importing a skill

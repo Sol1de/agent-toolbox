@@ -28,19 +28,19 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - calls the Skill tool with `tdd` to build the ticket;
-   - commits its work, calling the Skill tool with `commit-split` if the changes mix several concerns;
-   - merges the integration branch tip into its own branch before reporting done, calling the Skill tool with `resolve-conflicts` if they conflict
+   - uses the `tdd` skill to build the ticket;
+   - commits its work, using the `commit-split` skill if the changes mix several concerns;
+   - merges the integration branch tip into its own branch before reporting done, using the `resolve-conflicts` skill if they conflict
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**, which calls the Skill tool with `resolve-conflicts` if the merge conflicts.
+5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**, which uses the `resolve-conflicts` skill if the merge conflicts.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once all tickets are complete, use the `code-review` skill on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
-8. Use a subagent to call the Skill tool with `sync-docs` on the integration branch and commit the result.
+8. Have a subagent use the `sync-docs` skill on the integration branch and commit the result.
 
-9. Push the integration branch. Call the Skill tool with `pr` to rewrite the PR's body (keeping any closing references), comment the code review's reports on it and mark it ready for review. If the issue tracker doesn't close work through PRs, resolve each ticket its own way.
+9. Push the integration branch. Use the `pr` skill to rewrite the PR's body (keeping any closing references), comment the code review's reports on it and mark it ready for review. If the issue tracker doesn't close work through PRs, resolve each ticket its own way.
 
 10. Drive the PR until it is ready to merge: read [`pr-followup`](../pr-followup/SKILL.md) and follow it.
 

@@ -42,7 +42,7 @@ The three install steps each have one source:
 ## Skills
 
 - Flat: `skills/<name>/SKILL.md`, with frontmatter `name` equal to the folder name and a `description`. Categories live only in the README table.
-- Imported skills are vendored and then edited freely. Each needs its `LICENSE` file and a tab-separated line in `skills/upstream.tsv`, so upstream changes can be compared and merged by hand.
+- Imported skills are vendored and then edited freely. Each needs a tab-separated line in `skills/upstream.tsv`, so upstream changes can be compared and merged by hand.
 - A skill's own scripts stay inside its folder and must run on all three systems.
 
 ## Constraints on code
