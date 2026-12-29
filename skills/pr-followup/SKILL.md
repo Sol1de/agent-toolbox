@@ -1,6 +1,7 @@
 ---
 name: pr-followup
-description: Drive an open pull request until it is ready to merge, looping over conflicts, failing CI and review comments. Use right after opening a PR, or when asked to follow, babysit or finish one.
+description: Drive an open pull request until it is ready to merge, looping over conflicts, failing CI and review comments.
+disable-model-invocation: true
 ---
 
 Drive one open PR to **ready**, unattended: push fixes and post replies without asking. Merging belongs to the user.
