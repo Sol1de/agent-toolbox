@@ -1,14 +1,15 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Standards (does the code follow this repo's documented coding standards?), Structure (does the change leave the design simpler or more tangled?) and Spec (does the code match what the originating issue/spec asked for?). Runs the reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
-Two-axis review of the changes since a fixed point the user supplies:
+Three-axis review of the changes since a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
+- **Structure**: does the change leave the design simpler, or more tangled?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+The axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
@@ -20,7 +21,7 @@ Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main
 
 The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside the parallel sub-agents.
 
 ### 2. Identify the spec source
 
@@ -55,15 +56,44 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Spawn both sub-agents in parallel
+### 4. Set the structure bar
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+The Structure axis asks what the smell baseline cannot: working code can still be the wrong shape. Its reviewer is **ambitious**, looking for the reframing that deletes complexity before any local cleanup. Three rules bind it:
+
+- **Behaviour stays.** Every fix keeps what the code does and leaves fewer concepts to hold in mind.
+- **The diff sets the reach.** A fix may restructure the code the diff touches or plugs into; a problem the change neither created nor worsened stays out.
+- **The repo overrides.** A documented standard or ADR that endorses the shape settles it.
+
+Each finding is **blocking** when the change leaves the code it touches harder to follow than before, and a **suggestion** otherwise.
+
+Each check reads *what it is* → *how to fix*:
+
+- **Missed Simplification**: another framing of the same change makes whole branches, modes, helpers or layers disappear. → describe that framing and list what it deletes.
+- **Tangled Flow**: a special case, flag or nullable mode bolted into a flow that was about something else. → reshape the model so the case becomes ordinary, or give it its own module.
+- **Moved Complexity**: a refactor that relocates code while the reader still holds as many concepts. → remove a concept, or keep the original shape.
+- **Wrong Layer**: feature logic in a shared module, or an implementation detail leaking through an interface. → move it to the module that owns the concept.
+- **Reinvented Helper**: new code for a job the codebase already has a helper for. → call the existing one; name its path.
+- **Blurred Boundary**: a cast, `any`, needless optional or silent fallback standing in for an unclear invariant. → state the invariant in the type, where the data enters.
+- **Hidden Magic**: a generic mechanism concealing a simple data shape. → write the direct version.
+- **Overgrown File**: the change gives a file one more unrelated job. → split by job, whatever the line count.
+- **Fragile Sequence**: related updates that can stop half-applied, or independent work run serially for no reason. → make the updates atomic; run the independent work together.
+
+### 5. Spawn the sub-agents in parallel
+
+Issue all sub-agent calls together, in the foreground, and aggregate the reports they return.
 
 **Standards sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces."
+
+**Structure sub-agent prompt** should include:
+
+- Both diff commands and the commit list.
+- The list of standards-source files you found in step 3, plus any ADRs covering the touched area.
+- **The whole of step 4** pasted in full (the sub-agent has no other access to it).
+- The brief: "Read every touched file in full, plus the callers and helpers it plugs into: structure is invisible from the hunks alone. Try to reframe the change as a whole first, then match each check against the diff. Report, blocking findings first: the check's name, the quoted hunk, blocking or suggestion, and the concrete restructuring. Give a few findings you would defend over a long list. Documented standards and Fowler smells belong to the Standards reviewer."
 
 **Spec sub-agent prompt** should include:
 
@@ -73,17 +103,18 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
-### 5. Aggregate
+### 6. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+Present the reports under `## Standards`, `## Structure` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why three axes_).
 
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+End with a one-line summary: total findings per axis, how many Structure findings are blocking, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
-## Why two axes
+## Why three axes
 
-A change can pass one axis and fail the other:
+A change can pass two axes and fail the third:
 
-- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
-- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
+- Code that follows every standard but implements the wrong thing → **Spec fails.**
+- Code that does exactly what the issue asked but breaks the project's conventions → **Standards fails.**
+- Code that does what was asked, by the book, but bolts it onto an unrelated flow → **Structure fails.**
 
-Reporting them separately stops one axis from masking the other.
+Reporting them separately stops one axis from masking another.
