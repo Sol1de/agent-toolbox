@@ -12,6 +12,6 @@ Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, commit your work to the current branch.
+Once done, call the Skill tool with "code-review" on the uncommitted changes: the fixed point is `HEAD`, and the spec is the one you worked from. Fix what it raises, then run the full test suite again.
 
-Then call the Skill tool with "code-review" to review all commits made in this session. Commit any fixes on top.
+Then call the Skill tool with "sync-docs". Leave everything uncommitted

@@ -30,7 +30,7 @@ A skill that already exists under the same name is not overwritten: delete the o
 
 ## Flow
 
-The third-party skills are imported; the custom ones are pr-followup, fix-ci, address-review, lib-docs, release-notes, commit-split, resolve-conflicts, sync-docs, map-codebase and security-check. `pr-followup` runs fix-ci, address-review and resolve-conflicts, and pushes and replies on the PR without asking.
+The third-party skills are imported; the custom ones are pr-followup, fix-ci, address-review, lib-docs, release-notes, commit-split, resolve-conflicts, sync-docs, map-codebase and security-check. `pr-followup` runs fix-ci, address-review and resolve-conflicts, and pushes and replies on the PR without asking. `implement` leaves its changes uncommitted; `implement-spec` commits, opens a PR and drives it with `pr-followup`. Not sure where to start? `which-skill` points to the right one.
 
 | Stage | Skills |
 |---|---|
@@ -40,7 +40,7 @@ The third-party skills are imported; the custom ones are pr-followup, fix-ci, ad
 | Quality | code-review, ponytail-audit, ponytail-review, thermo-nuclear-code-quality-review, security-check |
 | Delivery | commit-split, resolve-conflicts, pr, pr-followup, fix-ci, address-review, release-notes, sync-docs |
 | Visual design | impeccable, logo-design, visual-explainer |
-| Meta | handoff, retro, teach, wait-what, writing-for-agents, wizard, ask-matt, setup-matt-pocock-skills, unslop, caveman |
+| Meta | handoff, retro, teach, wait-what, writing-for-agents, wizard, which-skill, setup-matt-pocock-skills, unslop, caveman |
 
 ## Importing a skill
 
