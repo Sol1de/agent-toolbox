@@ -27,7 +27,7 @@ The route most work travels. You have an idea and want it built.
      - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
    - **No** → **`/implement`** right here, in the same context window.
 
-   Both build with **`/tdd`** (one red-green slice at a time), review with **`/code-review`** (two axes: Standards + Spec), and update the docs with **`/sync-docs`**. They end differently:
+   Both build with **`/tdd`** (one red-green slice at a time), review with **`/code-review`** (two axes: Standards + Spec) then **`/ponytail-review`** (bugs, risks, needless code), and update the docs with **`/sync-docs`**. They end differently:
      - `/implement` **commits nothing**. You get reviewed, uncommitted changes to look over. Commit them before the next ticket, with **`/commit-split`** if they mix several concerns.
      - `/implement-spec` **goes all the way to a PR**: it commits, resolves merge conflicts with `/resolve-conflicts`, opens the PR and drives it with `/pr-followup` until only you can move it forward.
 
@@ -62,7 +62,7 @@ A starting situation that generates work, then merges onto the main flow.
 
 ## Reviewing a change
 
-Each asks a different question of the same diff:
+Each asks a different question of the same diff. "Review my PR" runs the first two:
 
 - **`/code-review`**: does it follow the repo's standards, and does it match the spec? Needs a fixed point to compare with.
 - **`/ponytail-review`**: is it correct, safe, solid under load, tested, and is every line needed?
@@ -125,7 +125,6 @@ Off the main flow entirely.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/visual-explainer`**: a system, a diff, a plan or data explained as an HTML page, slides or a video.
 - **`/unslop`**: cut the AI tells from a piece of writing.
-- **`/caveman`**: terse replies for the rest of the session, to save tokens.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
 ## Precondition

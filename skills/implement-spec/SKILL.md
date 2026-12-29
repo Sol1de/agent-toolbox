@@ -36,11 +36,11 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, use the `code-review` skill on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once all tickets are complete, use the `code-review` and `ponytail-review` skills on the integration branch. Fix all issues raised by both reviews in a single fresh **implementer subagent**.
 
 8. Have a subagent use the `sync-docs` skill on the integration branch and commit the result.
 
-9. Push the integration branch. Use the `pr` skill to rewrite the PR's body (keeping any closing references), comment the code review's reports on it and mark it ready for review. If the issue tracker doesn't close work through PRs, resolve each ticket its own way.
+9. Push the integration branch. Use the `pr` skill to rewrite the PR's body (keeping any closing references), comment both reviews' reports on it and mark it ready for review. If the issue tracker doesn't close work through PRs, resolve each ticket its own way.
 
 10. Drive the PR until it is ready to merge: read [`pr-followup`](../pr-followup/SKILL.md) and follow it.
 
