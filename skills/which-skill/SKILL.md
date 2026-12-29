@@ -1,16 +1,16 @@
 ---
-name: ask-matt
+name: which-skill
 description: Ask which skill or flow fits your situation. A router over the skills in this repo.
 disable-model-invocation: true
 ---
 
-# Ask Matt
+# Which Skill
 
 You don't remember every skill, so ask.
 
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
-A **flow** is a path through the skills. Most paths run along one **main flow**, and three **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
+A **flow** is a path through the skills. Most paths run along one **main flow**, and the **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship
 
@@ -27,11 +27,13 @@ The route most work travels. You have an idea and want it built.
      - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
    - **No** → **`/implement`** right here, in the same context window.
 
-   Either way, the code gets built by driving **`/tdd`** (one red-green slice at a time) and closes out with **`/code-review`**, a two-axis review (Standards + Spec) of the diff. `/implement` runs both per ticket; `/implement-spec`'s implementers each drive `/tdd`, and it runs one `/code-review` over the integration branch. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.
+   Both build with **`/tdd`** (one red-green slice at a time), review with **`/code-review`** (two axes: Standards + Spec), and update the docs with **`/sync-docs`**. They end differently:
+     - `/implement` **commits nothing**. You get reviewed, uncommitted changes to look over. Commit them before the next ticket, with **`/commit-split`** if they mix several concerns.
+     - `/implement-spec` **goes all the way to a PR**: it commits, resolves merge conflicts with `/resolve-conflicts`, opens the PR and drives it with `/pr-followup` until only you can move it forward.
 
-   When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
+4. **Ship it.** **`/pr`** shapes the PR body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. Once the PR is open, **`/pr-followup`** drives it until it is ready to merge, pushing fixes and replying to comments without asking. After the release, **`/release-notes`** writes the changelog, the release notes or a progress update from what actually shipped.
 
-4. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.
+5. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.
 
 ### Context hygiene
 
@@ -53,11 +55,42 @@ A starting situation that generates work, then merges onto the main flow.
 
   When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**, which collapses the map's linked decisions into a buildable plan, then `/to-tickets` and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away, so go straight to `/implement` only when the effort turned out genuinely small.
 
+- **A PR is already open and needs work** → **`/pr-followup`** loops over everything that blocks it. For a single problem, go straight to the skill it would use:
+  - **`/resolve-conflicts`**: merge, rebase or cherry-pick conflicts, with or without a PR.
+  - **`/fix-ci`**: a red check, on a PR or a branch.
+  - **`/address-review`**: review comments, fixed or argued.
+
+## Reviewing a change
+
+Each asks a different question of the same diff:
+
+- **`/code-review`**: does it follow the repo's standards, and does it match the spec? Needs a fixed point to compare with.
+- **`/ponytail-review`**: is it correct, safe, solid under load, tested, and is every line needed?
+- **`/thermo-nuclear-code-quality-review`**: could the structure be radically simpler? The harshest on maintainability.
+
 ## Codebase health
 
 Not feature work, just upkeep.
 
+- **`/security-check`**: security audit of the whole repo, with scanners and a hunt for the flaws they miss. It reports, you pick what to fix.
+- **`/ponytail-audit`**: general audit of the whole repo, from bugs to code to delete. For security alone, `/security-check` digs deeper.
+- **`/sync-docs`**: bring the docs back in line with the code, whenever they have drifted.
 - **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+
+## User interface
+
+- **`/impeccable`**: design, redesign, critique or polish an interface. Start here for a new UI; when it is part of a larger feature, take the feature through the main flow and use this for the screens.
+- **`/modern-web-guidance`**: current web platform practices, looked up before writing HTML, CSS or client-side JS.
+- **`/prototype`** (under Standalone) when you need to see several variants before choosing.
+
+## Underneath the coding
+
+Model-invoked, so the agent reaches for them while it works. Call them directly when that is all you need.
+
+- **`/map-codebase`**: who calls this, what would a change break, which tests cover it.
+- **`/lib-docs`**: a library's docs for the version installed in the project. For any wider question, use `/research`.
+- **`/tdd`**: build one concrete behaviour test-first, without a full spec.
+- **`/ponytail`**: a mode for the session that keeps every change as small as it can be.
 
 ## Vocabulary underneath
 
@@ -90,6 +123,9 @@ Off the main flow entirely.
 - **`/wizard`** is for the steps only a **human** can take: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar third-party dashboard, running a one-off migration or cutover. It generates an interactive bash script that opens each URL, captures each value, and writes it into `.env` and GitHub secrets, so the procedure stops being something you re-explain to an agent every time. Model-invoked, so the agent reaches for it the moment it hits a wall only you can pass. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.
 - **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `/grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
+- **`/visual-explainer`**: a system, a diff, a plan or data explained as an HTML page, slides or a video.
+- **`/unslop`**: cut the AI tells from a piece of writing.
+- **`/caveman`**: terse replies for the rest of the session, to save tokens.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
 ## Precondition
