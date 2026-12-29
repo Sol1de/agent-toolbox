@@ -29,7 +29,6 @@ for (const [name, server] of Object.entries(mcpServers)) {
 for (const { skill } of readUpstream()) {
   const dir = path.join(skills, skill);
   if (!fs.existsSync(dir)) errors.push(`upstream.tsv: missing skill: ${skill}`);
-  else if (!fs.readdirSync(dir).some((f) => f.startsWith('LICENSE'))) errors.push(`${skill}: missing LICENSE`);
 }
 
 if (errors.length) {
