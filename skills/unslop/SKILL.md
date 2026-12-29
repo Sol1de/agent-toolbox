@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Unslop
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone. Examples are in English. Apply each rule to its equivalent in the language of the text.
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
@@ -24,7 +24,7 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 16. No bold label and colon that restates its line ("**Performance:** Performance improved..."). A bold lead-in that ends in a period and adds new detail is fine.
 17. Sentence case headings.
 18. No decorative emojis.
-19. Straight quotes.
+19. Straight quotes in English, native quotes elsewhere.
 20. No chatbot phrases ("I hope this helps!", "Let me know if...").
 22. No praise or agreement openers. Respond directly.
 23. Cut filler. "In order to" becomes "to". Delete "it is important to note that".
