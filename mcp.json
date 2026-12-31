@@ -4,7 +4,6 @@
     "context7": { "type": "http", "url": "https://mcp.context7.com/mcp" },
     "outline": { "type": "http", "url": "https://wiki.slain.dev/mcp" },
     "kaneo": { "type": "http", "url": "https://tasks.slain.dev/api/mcp" },
-    "excalidraw": { "type": "http", "url": "https://draw.slain.dev/mcp" },
-    "openrouter": { "type": "http", "url": "https://mcp.openrouter.ai/mcp" }
+    "excalidraw": { "type": "http", "url": "https://draw.slain.dev/mcp" }
   }
 }

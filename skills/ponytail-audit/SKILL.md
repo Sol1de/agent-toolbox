@@ -21,8 +21,8 @@ tested and fixed later. This is a report the user asked for, so give it in full.
   entry points (main, routes, handlers, jobs, CLI commands) and the tests.
 - Find the expected load: one person running a script, or many users and
   processes at once. Judge scale against that, and say which load you assumed.
-- Trace the main flows end to end: where data comes in, what is stored,
-  what goes out. Read those paths fully: input from users, money, auth,
+- Trace the main flows end to end, with the `map-codebase` skill: where data
+  comes in, what is stored, what goes out. Read those paths fully: input from users, money, auth,
   data writes, background jobs, anything shared between processes.
 - Big repo: go deep where a mistake costs the most, not file by file. Say
   which parts you did not read.
@@ -58,8 +58,8 @@ tested and fixed later. This is a report the user asked for, so give it in full.
 
 - Every finding needs a concrete case: "this input or situation leads to this
   wrong result". No case, no finding.
-- Before calling code unused, grep the whole tree for it, including tests,
-  fixtures, config, and string or dynamic references.
+- Before calling code unused, check its callers with `map-codebase`, then grep
+  the whole tree for it, including tests, fixtures, config, and string or dynamic references.
 - A shortcut marked with a `shortcut:` (or older `ponytail:`) comment that names its limit is a
   decision, not a finding, unless the expected load already crosses it.
 - Propose the smallest fix that works. Prefer fixes that delete code. Never
